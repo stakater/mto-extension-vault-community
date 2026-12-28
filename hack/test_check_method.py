@@ -269,6 +269,12 @@ class RelativeLinks(unittest.TestCase):
         ("external links are skipped", {"docs/a.md": "[x](https://example.com)\n"}, None),
         ("pure anchors are skipped", {"docs/a.md": "[x](#top)\n"}, None),
         ("links in code fences are skipped", {"docs/a.md": "```\n[x](nope.md)\n```\n"}, None),
+        ("a content/ link to an MTO page is skipped",
+         {"content/about/a.md": "[t](../../concepts/tenant.md)\n"}, None),
+        ("a broken link between content/ pages is caught",
+         {"content/about/a.md": "[s](../concepts/missing.md)\n"}, "missing.md"),
+        ("a docs/ link that leaves the repo is still caught",
+         {"docs/a.md": "[x](../../nope.md)\n"}, "nope.md"),
     ]
 
     def test_cases(self):

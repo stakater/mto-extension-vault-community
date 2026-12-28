@@ -216,7 +216,14 @@ def check_pr_body(body, codes):
     return [f"PR body: cite the story it serves (one of {', '.join(sorted(codes, key=story_sort_key))}) or write 'No story: <reason>'"]
 
 
+# stakater/mto-docs merges content/ into the MTO docs site. A content/ link
+# that leaves content/ targets an MTO page, which exists only in that merged
+# site, and the mto-docs strict build checks it there.
+MERGED_DOCS = "content"
+
+
 def check_links(root):
+    merged_root = os.path.join(root, MERGED_DOCS)
     errors = []
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in (".git", "node_modules")]
@@ -237,7 +244,11 @@ def check_links(root):
                         if re.match(r"^[a-z][a-z0-9+.-]*:", target) or target.startswith("#"):
                             continue
                         target = target.split("#", 1)[0]
-                        if not os.path.exists(os.path.normpath(os.path.join(dirpath, target))):
+                        resolved = os.path.normpath(os.path.join(dirpath, target))
+                        if (rel.split(os.sep, 1)[0] == MERGED_DOCS
+                                and os.path.relpath(resolved, merged_root).startswith("..")):
+                            continue
+                        if not os.path.exists(resolved):
                             errors.append(f"{rel}:{n}: broken link {target}")
     return errors
 
