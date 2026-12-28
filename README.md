@@ -54,6 +54,7 @@ make help        # every target
 
 | | |
 |---|---|
+| [User guide](content/) | the published user guide: [stakater/mto-docs](https://github.com/stakater/mto-docs) merges it into the MTO docs site; update it when a change alters what users see |
 | [Vision](docs/vision.md) | why, for whom, value, non-goals |
 | [Concepts](docs/concepts.md) | terms, the running example, Enterprise vs Community |
 | [Roadmap](docs/roadmap.md) | phases and user stories |

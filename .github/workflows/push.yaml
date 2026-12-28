@@ -9,6 +9,8 @@ on:
     paths-ignore:
       - '*.md'
       - 'docs/**'
+      - 'content/**'
+      - 'mkdocs.yml'
 
 # Two pushes must not race each other to publish the same chart version.
 concurrency:
